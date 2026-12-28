@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Mi Recap de Español 2026 · Euskadi Edition</title>
+<style>
+  :root {
+    --bg: #121212;
+    --panel: #1e1e1e;
+    --border: #2e2e2e;
+    --green: #1ed760;
+    --pink: #ff4b91;
+    --yellow: #facc15;
+    --blue: #38bdf8;
+    --purple: #c084fc;
+    --text: #ffffff;
+    --muted: #b3b3b3;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    padding: 24px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .bg-shape-1 {
+    position: fixed;
+    top: -120px;
+    right: -80px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background-color: var(--green);
+    opacity: 0.12;
+    pointer-events: none;
+  }
+  .bg-shape-2 {
+    position: fixed;
+    bottom: -140px;
+    left: -100px;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background-color: var(--pink);
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .wrapped-pill {
+    display: inline-block;
+    background-color: var(--green);
+    color: #121212;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    line-height: 1.1;
+  }
+
+  h1 span {
+    color: var(--green);
+  }
+
+  .year-stamp {
+    text-align: right;
+  }
+
+  .year-big {
+    font-size: 46px;
+    font-weight: 800;
+    color: var(--green);
+    letter-spacing: -2px;
+    line-height: 1;
+  }
+
+  .year-sub {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: #a7a7a7;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .year-stamp {
+      text-align: left;
+    }
+  }
+
+  .panel {
+    background-color: var(--panel);
+    border-radius: 16px;
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+  }
+
+  .panel-title {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--green);
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .panel-hint {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+  }
+
+  /* Track items */
+  .track-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    margin: 0 -12px;
+    border-radius: 10px;
+    border-bottom: 1px solid #292929;
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+  }
+
+  .track-row:last-child {
+    border-bottom: none;
+  }
+
+  .track-row:hover {
+    background-color: #282828;
+  }
+
+  .track-row.playing {
+    background-color: #1f3326;
+    border-color: transparent;
+  }
+
+  .track-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .rank-num {
+    font-size: 22px;
+    font-weight: 800;
+    width: 34px;
+    flex-shrink: 0;
+  }
+
+  .c-green { color: var(--green); }
+  .c-pink { color: var(--pink); }
+  .c-yellow { color: var(--yellow); }
+  .c-blue { color: var(--blue); }
+  .c-purple { color: var(--purple); }
+
+  .phrase-title {
+    font-size: 17.5px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+
+  .song-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .track-row.playing .song-meta {
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .play-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #2c2c2c;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    transition: all 0.18s ease;
+  }
+
+  .track-row:hover .play-circle,
+  .track-row.playing .play-circle {
+    background-color: var(--green);
+    color: #121212;
+  }
+
+  /* Right column */
+  .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .anthem-card {
+    background-color: var(--pink);
+    color: #121212;
+    border-radius: 16px;
+    padding: 18px 22px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+  }
+
+  .anthem-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 75, 145, 0.28);
+  }
+
+  .anthem-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    margin-bottom: 5px;
+  }
+
+  .anthem-quote {
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+
+  .anthem-song-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #121212;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+
+  .anthem-card.playing .anthem-song-btn {
+    background-color: var(--green);
+    color: #121212;
+  }
+
+  /* Bonus tracks */
+  .bonus-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    margin: 0 -10px;
+    border-radius: 8px;
+    border-bottom: 1px solid #292929;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .bonus-row:last-child {
+    border-bottom: none;
+  }
+
+  .bonus-row:hover {
+    background-color: #282828;
+  }
+
+  .bonus-row.playing {
+    background-color: #1f3326;
+  }
+
+  .pill-tag {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 14px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #121212;
+    flex-shrink: 0;
+  }
+
+  .bg-green { background-color: var(--green); }
+  .bg-yellow { background-color: var(--yellow); }
+  .bg-blue { background-color: var(--blue); }
+  .bg-white { background-color: #ffffff; }
+
+  .bonus-song {
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: right;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .bonus-row.playing .bonus-song {
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  /* Bottom Embedded Player Panel */
+  .player-drawer {
+    margin-top: 20px;
+    background-color: #181818;
+    border: 1px solid #333333;
+    border-radius: 16px;
+    padding: 16px 20px;
+  }
+
+  .player-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .np-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--green);
+  }
+
+  .np-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .yt-direct-btn {
+    font-size: 12px;
+    font-weight: 700;
+    color: #121212;
+    background-color: var(--green);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 16px;
+    transition: opacity 0.2s;
+  }
+
+  .yt-direct-btn:hover {
+    opacity: 0.9;
+  }
+
+  .embed-box {
+    width: 100%;
+    height: 152px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #121212;
+    position: relative;
+  }
+
+  .placeholder-msg {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13.5px;
+    text-align: center;
+    padding: 0 16px;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-shape-1"></div>
+<div class="bg-shape-2"></div>
+
+<div class="container">
+  <div class="header">
+    <div>
+      <div class="wrapped-pill">● Español Wrapped · Euskadi Dev Edition</div>
+      <h1>Mi Recap de este año <span>de español</span></h1>
+    </div>
+    <div class="year-stamp">
+      <div class="year-big">2026</div>
+      <div class="year-sub">País Vasco · Code &amp; Pintxos</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- Left: Top 5 -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>Tus Top 5 Frases &amp; Tracks</span>
+        <span class="panel-hint">▶ Haz clic en cualquier canción</span>
+      </div>
+
+      <div class="track-row" data-title="Estopa — Vino Tinto" data-yt="https://www.youtube.com/results?search_query=Estopa+Vino+Tinto">
+        <div class="track-left">
+          <div class="rank-num c-green">#1</div>
+          <div>
+            <div class="phrase-title">«Yo trabajo mucho»</div>
+            <div class="song-meta">♫ Estopa — Vino Tinto</div>
+          </div>
+        </div>
+        <div class="play-circle">▶</div>
+      </div>
+
+      <div class="track-row" data-title="Fito & Fitipaldis — Soldadito Marinero" data-yt="https://www.youtube.com/results?search_query=Fito+y+Fitipaldis+Soldadito+Marinero">
+        <div class="track-left">
+          <div class="rank-num c-pink">#2</div>
+          <div>
+            <div class="phrase-title">«Estoy muy cansado»</div>
+            <div class="song-meta">♫ Fito &amp; Fitipaldis — Soldadito Marinero</div>
+          </div>
+        </div>
+        <div class="play-circle">▶</div>
+      </div>
+
+      <div class="track-row" data-title="La Oreja de Van Gogh — Rosas" data-yt="https://www.youtube.com/results?search_query=La+Oreja+de+Van+Gogh+Rosas">
+        <div class="track-left">
+          <div class="rank-num c-yellow">#3</div>
+          <div>
+            <div class="phrase-title">«No tengo energía»</div>
+            <div class="song-meta">♫ La Oreja de Van Gogh — Rosas</div>
+          </div>
+        </div>
+        <div class="play-circle">▶</div>
+      </div>
+
+      <div class="track-row" data-title="Extremoduro — So Payaso" data-yt="https://www.youtube.com/results?search_query=Extremoduro+So+Payaso">
+        <div class="track-left">
+          <div class="rank-num c-blue">#4</div>
+          <div>
+            <div class="phrase-title">«Incidentes en el trabajo»</div>
+            <div class="song-meta">♫ Extremoduro — So Payaso</div>
+          </div>
+        </div>
+        <div class="play-circle">▶</div>
+      </div>
+
+      <div class="track-row" data-title="Hombres G — Devuélveme a mi chica" data-yt="https://www.youtube.com/results?search_query=Hombres+G+Devuelveme+a+mi+chica">
+        <div class="track-left">
+          <div class="rank-num c-purple">#5</div>
+          <div>
+            <div class="phrase-title">«La IA»</div>
+            <div class="song-meta">♫ Hombres G — Devuélveme a mi chica</div>
+          </div>
+        </div>
+        <div class="play-circle">▶</div>
+      </div>
+    </div>
+
+    <!-- Right: Anthem + Bonus -->
+    <div class="right-col">
+      <div class="anthem-card" data-title="Gatibu — Euritan Dantzan" data-yt="https://www.youtube.com/results?search_query=Gatibu+Euritan+Dantzan">
+        <div class="anthem-label">★ El tema estrella del año (Modo Euskadi)</div>
+        <div class="anthem-quote">«Yo trabajo mucho · Estoy muy cansado»</div>
+        <div class="anthem-song-btn">
+          <span>▶</span>
+          <span>Gatibu — Euritan Dantzan (Rock Vasco)</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Bonus Tracks · Gastronomía &amp; Código</span>
+        </div>
+
+        <div class="bonus-row" data-title="C. Tangana — Demasiadas Mujeres" data-yt="https://www.youtube.com/results?search_query=C+Tangana+Demasiadas+Mujeres">
+          <span class="pill-tag bg-green">Atún</span>
+          <div class="bonus-song"><span>♫ C. Tangana — Demasiadas Mujeres</span> <strong style="color:#1ed760;">▶</strong></div>
+        </div>
+
+        <div class="bonus-row" data-title="Jarabe de Palo — La Flaca" data-yt="https://www.youtube.com/results?search_query=Jarabe+de+Palo+La+Flaca">
+          <span class="pill-tag bg-yellow">Comida</span>
+          <div class="bonus-song"><span>♫ Jarabe de Palo — La Flaca</span> <strong style="color:#1ed760;">▶</strong></div>
+        </div>
+
+        <div class="bonus-row" data-title="ETS — Zurekin Batera" data-yt="https://www.youtube.com/results?search_query=ETS+Zurekin+Batera">
+          <span class="pill-tag bg-blue">País Vasco</span>
+          <div class="bonus-song"><span>♫ ETS (En Tol Sarmiento) — Zurekin Batera</span> <strong style="color:#1ed760;">▶</strong></div>
+        </div>
+
+        <div class="bonus-row" data-title="Melendi — Caminando por la vida" data-yt="https://www.youtube.com/results?search_query=Melendi+Caminando+por+la+vida">
+          <span class="pill-tag bg-white">Deploy en viernes</span>
+          <div class="bonus-song"><span>♫ Melendi — Caminando por la vida</span> <strong style="color:#1ed760;">▶</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Embedded Player -->
+  <div class="player-drawer">
+    <div class="player-top">
+      <div>
+        <div class="np-label">Spotify Player</div>
+        <div class="np-title" id="npTitle">Haz clic en cualquier frase para escuchar su canción</div>
+      </div>
+      <a id="ytBtn" class="yt-direct-btn" href="https://www.youtube.com" target="_blank" rel="noopener" style="display:none;">Abrir en YouTube ↗</a>
+    </div>
+    <div class="embed-box" id="embedBox">
+      <div class="placeholder-msg">Selecciona una frase arriba para reproducir el fragmento</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const tracks = {
+    "Estopa — Vino Tinto": { query: "Estopa Vino Tinto" },
+    "Fito & Fitipaldis — Soldadito Marinero": { query: "Fito Fitipaldis Soldadito Marinero" },
+    "La Oreja de Van Gogh — Rosas": { query: "La Oreja de Van Gogh Rosas" },
+    "Extremoduro — So Payaso": { query: "Extremoduro So Payaso" },
+    "Hombres G — Devuélveme a mi chica": { query: "Hombres G Devuelveme a mi chica" },
+    "Gatibu — Euritan Dantzan": { query: "Gatibu Euritan Dantzan" },
+    "C. Tangana — Demasiadas Mujeres": { query: "C Tangana Demasiadas Mujeres" },
+    "Jarabe de Palo — La Flaca": { query: "Jarabe de Palo La Flaca" },
+    "ETS — Zurekin Batera": { query: "En Tol Sarmiento Zurekin Batera" },
+    "Melendi — Caminando por la vida": { query: "Melendi Caminando por la vida" }
+  };
+
+  const clickableItems = document.querySelectorAll('[data-title]');
+  const npTitle = document.getElementById('npTitle');
+  const ytBtn = document.getElementById('ytBtn');
+  const embedBox = document.getElementById('embedBox');
+
+  function fetchItunesJsonp(query) {
+    return new Promise((resolve) => {
+      const cbName = 'itunesCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      const script = document.createElement('script');
+      const timer = setTimeout(() => {
+        delete window[cbName];
+        script.remove();
+        resolve(null);
+      }, 4500);
+
+      window[cbName] = function(data) {
+        clearTimeout(timer);
+        delete window[cbName];
+        script.remove();
+        if (data && data.results && data.results.length > 0 && data.results[0].previewUrl) {
+          resolve(data.results[0]);
+        } else {
+          resolve(null);
+        }
+      };
+
+      script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=1&callback=${cbName}`;
+      document.body.appendChild(script);
+    });
+  }
+
+  async function selectTrack(el) {
+    const title = el.dataset.title;
+    const ytUrl = el.dataset.yt;
+    const info = tracks[title];
+
+    clickableItems.forEach(item => item.classList.remove('playing'));
+    el.classList.add('playing');
+
+    npTitle.textContent = title;
+    ytBtn.href = ytUrl;
+    ytBtn.style.display = 'inline-block';
+
+    embedBox.innerHTML = `<div class="placeholder-msg">Cargando audio...</div>`;
+
+    const trackData = await fetchItunesJsonp(info.query);
+
+    if (trackData && trackData.previewUrl) {
+      embedBox.innerHTML = `
+        <div style="height:100%; display:flex; align-items:center; justify-content:space-between; padding:0 24px; gap:18px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <img src="${trackData.artworkUrl100}" alt="" style="width:68px; height:68px; border-radius:10px; object-fit:cover;">
+            <div>
+              <div style="font-size:16px; font-weight:700; color:#ffffff;">${trackData.trackName}</div>
+              <div style="font-size:13px; color:#1ed760; margin-top:2px;">${trackData.artistName}</div>
+              <div style="font-size:11px; color:#a7a7a7; margin-top:4px;">Fragmento oficial · 30 seg</div>
+            </div>
+          </div>
+          <audio controls autoplay src="${trackData.previewUrl}" style="width:320px; max-width:100%; height:40px;"></audio>
+        </div>
+      `;
+    } else {
+      embedBox.innerHTML = `
+        <div class="placeholder-msg">
+          Haz clic en el botón verde <strong style="color:#1ed760; margin:0 5px;">«Abrir en YouTube ↗»</strong> arriba a la derecha para escuchar esta canción.
+        </div>
+      `;
+    }
+  }
+
+  clickableItems.forEach(item => {
+    item.addEventListener('click', () => selectTrack(item));
+  });
+</script>
+
+</body>
+</html>
